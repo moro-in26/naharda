@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F7F5F0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="يومي">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<title>يومي — النهاردة</title>
+<style>
+  :root{
+    --bg:#F7F5F0; --card:#FFFFFF; --ink:#1B1A17; --muted:#6F6A61; --line:#EAE4DA;
+    --accent:#0F6B5C; --accent-soft:#E4F1ED;
+    --work:#C2410C; --work-soft:#FBEDE4;
+    --phd:#6D28D9; --phd-soft:#F1EAFD;
+    --channel:#BE123C; --channel-soft:#FCE8EE;
+    --clara:#0E7490; --clara-soft:#E3F2F6;
+    --home:#4D7C0F; --home-soft:#EEF4E1;
+    --health:#0F6B5C; --health-soft:#E4F1ED;
+    --r:18px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif;
+    font-size:17px;line-height:1.5;
+    max-width:460px;margin:0 auto;
+    padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 26px);
+  }
+  .demo-strip{
+    font-size:12px;color:var(--muted);text-align:center;
+    background:#EFEBE3;border-radius:999px;padding:5px 10px;margin-bottom:14px;
+  }
+  header.top{margin:0 2px 16px}
+  .date{font-size:15px;color:var(--muted);font-weight:500}
+  h1{font-size:34px;line-height:1.15;margin:2px 0 8px;letter-spacing:-.5px;font-weight:800}
+  .counts{display:flex;gap:6px;flex-wrap:wrap}
+  .counts span{
+    font-size:13px;color:#4B463E;background:#EDE8DF;border-radius:999px;padding:3px 10px;font-weight:600;
+  }
+
+  .hero{
+    background:var(--accent);color:#fff;border-radius:22px;padding:18px 18px 16px;margin-bottom:12px;
+    box-shadow:0 8px 20px rgba(15,107,92,.22);
+  }
+  .hero-label{font-size:13px;font-weight:700;opacity:.85;letter-spacing:.2px}
+  .hero-title{font-size:22px;font-weight:800;line-height:1.35;margin:6px 0 4px}
+  .hero-sub{font-size:15px;opacity:.9;margin-bottom:14px}
+  .hero-btn{
+    width:100%;border:0;border-radius:14px;background:rgba(255,255,255,.16);color:#fff;
+    font-family:inherit;font-size:17px;font-weight:700;padding:13px;min-height:48px;
+  }
+  .hero-btn:active{background:rgba(255,255,255,.28)}
+  .hero.is-done{background:#5C6B66}
+  .hero.is-done .hero-btn{background:rgba(255,255,255,.24)}
+
+  .progress{display:flex;align-items:center;gap:10px;margin:0 4px 18px}
+  .bar{flex:1;height:8px;background:#E6E0D6;border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .25s ease}
+  .progress-text{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+
+  .card{background:var(--card);border-radius:var(--r);padding:6px 4px 8px;margin-bottom:14px;box-shadow:0 1px 2px rgba(27,26,23,.06)}
+  .card h2{
+    display:flex;align-items:center;gap:8px;
+    font-size:19px;font-weight:800;margin:0;padding:14px 16px 8px;
+  }
+  .card h2 .badge{
+    font-size:13px;font-weight:700;color:var(--muted);background:#F1ECE4;border-radius:999px;padding:1px 9px;
+  }
+  ul{list-style:none;margin:0;padding:0}
+
+  .row{display:flex;align-items:flex-start;gap:12px;padding:11px 16px;border-top:1px solid var(--line)}
+  .row:first-of-type{border-top:0}
+  .check{
+    flex:0 0 auto;width:26px;height:26px;margin-top:1px;border-radius:9px;border:2px solid #CFC7BA;
+    background:#fff;padding:0;display:grid;place-items:center;
+  }
+  .check::after{content:"";width:12px;height:7px;border:2.5px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translateY(-1px);opacity:0}
+  .row.done .check{background:var(--accent);border-color:var(--accent)}
+  .row.done .check::after{opacity:1}
+  .row-main{flex:1;min-width:0}
+  .row-title{font-size:17px;font-weight:600;line-height:1.4}
+  .row.done .row-title{color:#9A948A;text-decoration:line-through}
+  .row-meta{display:flex;align-items:center;gap:7px;margin-top:5px;flex-wrap:wrap}
+  .tag{font-size:12px;font-weight:700;border-radius:7px;padding:2px 8px}
+  .tag.work{color:var(--work);background:var(--work-soft)}
+  .tag.phd{color:var(--phd);background:var(--phd-soft)}
+  .tag.channel{color:var(--channel);background:var(--channel-soft)}
+  .tag.clara{color:var(--clara);background:var(--clara-soft)}
+  .tag.home{color:var(--home);background:var(--home-soft)}
+  .tag.health{color:var(--health);background:var(--health-soft)}
+  .tag.personal{color:#7A5C1E;background:#F7EFD9}
+  .meta-text{font-size:13px;color:var(--muted)}
+
+  .event{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-top:1px solid var(--line)}
+  .event:first-of-type{border-top:0}
+  .time{
+    flex:0 0 auto;min-width:62px;text-align:center;font-size:15px;font-weight:800;color:var(--ink);
+    background:#F3EEE5;border-radius:10px;padding:6px 4px;line-height:1.2;
+  }
+  .time small{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-top:1px}
+  .event-main{flex:1;min-width:0}
+  .event-title{font-size:17px;font-weight:650}
+  .pill{
+    display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--accent);
+    background:var(--accent-soft);border-radius:999px;padding:2px 9px;margin-top:6px;
+  }
+
+  .waiting .row{align-items:center}
+  .dot{flex:0 0 auto;width:10px;height:10px;border-radius:50%;background:#D9A11B;margin-top:6px}
+
+  .habits{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:4px 16px 12px}
+  .habit{
+    border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:11px 12px;text-align:right;
+    font-family:inherit;color:var(--ink);min-height:62px;display:flex;flex-direction:column;justify-content:center;gap:3px;
+  }
+  .habit .hname{font-size:15px;font-weight:700;line-height:1.3}
+  .habit .streak{font-size:12px;color:var(--muted);font-weight:600}
+  .habit.on{background:var(--accent-soft);border-color:var(--accent)}
+  .habit.on .hname{color:var(--accent)}
+  .habit.on .streak{color:var(--accent)}
+
+  .note{font-size:13px;color:var(--muted);line-height:1.7;margin:6px 4px 0;text-align:center}
+  .note b{color:#4B463E}
+</style>
+</head>
+<body>
+
+<div class="demo-strip">نسخة تجريبية · الأسماء والمواعيد دي أمثلة، مش بياناتك الحقيقية</div>
+
+<header class="top">
+  <div class="date">الجمعة ١٨ ديسمبر</div>
+  <h1>النهاردة</h1>
+  <div class="counts">
+    <span>٤ مهام</span><span>٣ مواعيد</span><span>٤ عادات</span>
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="hero-label">أهم حاجة دلوقتي</div>
+  <div class="hero-title">راجعي خطة التطبيق واختاري أول قسم</div>
+  <div class="hero-sub">٥ دقايق · بعدها ميعادك ٩:٠٠ الصبح</div>
+  <button class="hero-btn" id="heroBtn" type="button">خلصتها ✓</button>
+</section>
+
+<div class="progress">
+  <div class="bar"><i id="barFill"></i></div>
+  <div class="progress-text" id="progressText">٠ من ٩ خلصتوا</div>
+</div>
+
+<section class="card">
+  <h2>مهام <span class="badge">٤</span></h2>
+  <ul id="tasks">
+    <li class="row" data-id="t1">
+      <button class="check" type="button" aria-label="تم"></button>
+      <div class="row-main">
+        <div class="row-title">سلايدات التنظيم — الفصل التاني</div>
+        <div class="row-meta"><span class="tag phd">دكتوراه</span><span class="meta-text">مستنية منك</span></div>
+      </div>
+    </li>
+    <li class="row" data-id="t2">
+      <button class="check" type="button" aria-label="تم"></button>
+      <div class="row-main">
+        <div class="row-title">سكريبت كبسولة الأسبوع</div>
+        <div class="row-meta"><span class="tag channel">القناة</span><span class="meta-text">النهاردة</span></div>
+      </div>
+    </li>
+    <li class="row" data-id="t3">
+      <button class="check" type="button" aria-label="تم"></button>
+      <div class="row-main">
+        <div class="row-title">راجعي خطة مذاكرة كلارا</div>
+        <div class="row-meta"><span class="tag clara">كلارا</span><span class="meta-text">قبل امتحانات يناير</span></div>
+      </div>
+    </li>
+    <li class="row" data-id="t4">
+      <button class="check" type="button" aria-label="تم"></button>
+      <div class="row-main">
+        <div class="row-title">مشتريات البيت</div>
+        <div class="row-meta"><span class="tag home">البيت</span><span class="meta-text">النهاردة</span></div>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>مواعيد النهاردة <span class="badge">٣</span></h2>
+  <ul>
+    <li class="event">
+      <div class="time">٩:٠٠<small>الصبح</small></div>
+      <div class="event-main">
+        <div class="event-title">جولة تفتيش — مركز أشعة</div>
+        <div class="row-meta"><span class="tag work">شغل</span></div>
+        <div class="pill">⏰ هفكّرك قبلها بساعة</div>
+      </div>
+    </li>
+    <li class="event">
+      <div class="time">٦:٣٠<small>بالليل</small></div>
+      <div class="event-main">
+        <div class="event-title">ميعاد ماني كير</div>
+        <div class="row-meta"><span class="tag personal">شخصي</span></div>
+        <div class="pill">⏰ هفكّرك قبلها بساعة</div>
+      </div>
+    </li>
+    <li class="event">
+      <div class="time">٨:٠٠<small>بالليل</small></div>
+      <div class="event-main">
+        <div class="event-title">محاضرة د. إيمان</div>
+        <div class="row-meta"><span class="tag phd">دكتوراه</span></div>
+        <div class="pill">⏰ هفكّرك قبلها بساعة</div>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<section class="card waiting">
+  <h2>مستني منك <span class="badge">٣</span></h2>
+  <ul>
+    <li class="row">
+      <div class="dot"></div>
+      <div class="row-main">
+        <div class="row-title">رد على مدرسة كلارا بخصوص امتحانات يناير</div>
+        <div class="row-meta"><span class="meta-text">مستني ردك من ٣ أيام</span></div>
+      </div>
+    </li>
+    <li class="row">
+      <div class="dot"></div>
+      <div class="row-main">
+        <div class="row-title">موافقة على خطة مذاكرة كلارا</div>
+        <div class="row-meta"><span class="meta-text">مستنية كلمة منك</span></div>
+      </div>
+    </li>
+    <li class="row">
+      <div class="dot"></div>
+      <div class="row-main">
+        <div class="row-title">قرار: نبدأ بقسم المهام ولا بالعادات؟</div>
+        <div class="row-meta"><span class="meta-text">ده اللي هيحدد أول مرحلة</span></div>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>عادات النهاردة <span class="badge">٤</span></h2>
+  <div class="habits" id="habits">
+    <button class="habit" type="button" data-id="h1"><span class="hname">مشي ٢٠ دقيقة</span><span class="streak">٥ أيام ورا بعض</span></button>
+    <button class="habit" type="button" data-id="h2"><span class="hname">قراءة ١٠ دقايق</span><span class="streak">١٢ يوم ورا بعض</span></button>
+    <button class="habit" type="button" data-id="h3"><span class="hname">تمارين الرقبة</span><span class="streak">٣ أيام ورا بعض</span></button>
+    <button class="habit" type="button" data-id="h4"><span class="hname">نوم قبل ١٢</span><span class="streak">٧ أيام ورا بعض</span></button>
+  </div>
+</section>
+
+<p class="note">
+  <b>دي شاشة واحدة بس: «النهاردة».</b><br>
+  باقي الأقسام — الشغل والتفتيش، الدكتوراه، القناة، كلارا، البيت، صحتك — هتيجي في المراحل اللي بعدها، كل قسم بيتبني على اللي قبله.
+</p>
+
+<script>
+(function(){
+  var KEY = 'yomi-demo-v1';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ state = {}; }
+
+  var hero = document.getElementById('hero');
+  var heroBtn = document.getElementById('heroBtn');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#tasks .row'));
+  var habits = Array.prototype.slice.call(document.querySelectorAll('.habit'));
+  var barFill = document.getElementById('barFill');
+  var progressText = document.getElementById('progressText');
+
+  var TOTAL = 1 + rows.length + habits.length;
+
+  function ar(n){
+    return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+  }
+
+  function paint(){
+    var done = 0;
+    if (state.hero) { hero.classList.add('is-done'); heroBtn.textContent = 'خلصتها ✓'; done++; }
+    else { hero.classList.remove('is-done'); heroBtn.textContent = 'خلصتها ✓'; }
+
+    rows.forEach(function(r){
+      var on = !!state[r.dataset.id];
+      r.classList.toggle('done', on);
+      r.querySelector('.check').setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) done++;
+    });
+    habits.forEach(function(h){
+      var on = !!state[h.dataset.id];
+      h.classList.toggle('on', on);
+      h.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) done++;
+    });
+
+    barFill.style.width = Math.round(done / TOTAL * 100) + '%';
+    progressText.textContent = ar(done) + ' من ' + ar(TOTAL) + ' خلصتوا';
+  }
+
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){}
+  }
+
+  function toggle(id){ state[id] = !state[id]; save(); paint(); }
+
+  heroBtn.addEventListener('click', function(){ toggle('hero'); });
+
+  rows.forEach(function(r){
+    r.addEventListener('click', function(e){
+      if (e.target.closest('.check') || e.target.closest('.row-title')) toggle(r.dataset.id);
+      else toggle(r.dataset.id);
+    });
+  });
+
+  habits.forEach(function(h){
+    h.addEventListener('click', function(){ toggle(h.dataset.id); });
+  });
+
+  paint();
+})();
+</script>
+</body>
+</html>
